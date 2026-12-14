@@ -1,0 +1,32 @@
+name: Reproducible problem
+description: Report an unexpected result using a safe example.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: "Keep sensitive reports private. Remove keys, identifying details and raw data."
+  - type: textarea
+    id: environment
+    attributes:
+      label: Version, operating system and Python version
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to reproduce with demo data
+      description: Include the command or panel, controls, seed and dates.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result and basis for it
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: Observed result and redacted evidence
+    validations:
+      required: true

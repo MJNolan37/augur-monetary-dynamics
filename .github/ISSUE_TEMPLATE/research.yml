@@ -1,0 +1,24 @@
+name: Research question
+description: Propose a checkable hypothesis or challenge an existing method.
+title: "[Research] "
+body:
+  - type: textarea
+    id: hypothesis
+    attributes:
+      label: Hypothesis and alternative explanation
+    validations:
+      required: true
+  - type: textarea
+    id: inputs
+    attributes:
+      label: Data sources, units, availability dates and permitted use
+      description: Cite public series or describe a synthetic process. Keep datasets local.
+    validations:
+      required: true
+  - type: textarea
+    id: criteria
+    attributes:
+      label: What result would change your mind?
+      description: Specify benchmarks, horizons, controls and how to measure uncertainty.
+    validations:
+      required: true
