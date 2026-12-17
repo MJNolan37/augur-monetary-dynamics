@@ -1,6 +1,6 @@
 # Contributing to Augur
 
-This repository is in private preparation. Contributions are by invitation while licensing and the application baseline are under review.
+Augur is an experimental research preview. Small, reproducible bug reports and research questions are welcome. See the [current limitations](docs/preview.md) before reporting a known result.
 
 ## A useful change
 
@@ -13,6 +13,6 @@ Start with a question that has a checkable answer. Describe the expected result 
 
 ## Before opening a pull request
 
-Use a small branch and stage specific files. Inspect `git diff --cached` and run `python tools/repository_guard.py` on a full checkout. Run `python -m unittest discover -s tools -p "test_*.py"` for the repository checks. For the integrated package, follow the README setup and run `python scripts/validate.py` in a disposable checkout. The gate runner writes reports. Inspect the changes before deciding what to include.
+Use a small branch and stage specific files. Inspect `git diff --cached` and run `python tools/repository_guard.py` on a full checkout. Run `python -m unittest discover -s tools -p "test_*.py"` for the repository checks. For the application, follow the README setup and run `python scripts/validate.py` in a disposable checkout. The gate runner writes reports. Inspect the changes before deciding what to include.
 
 Follow the [release checklist](docs/release-checklist.md). Include reproducible, redacted evidence in your pull request. Route sensitive findings through [private reporting](SECURITY.md).

@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "augur-monetary-dynamics"
+version = "0.2.10"
+description = "An instrument of inquiry for monetary and macroeconomic transmission: observatory, exploration labs, a forecasting arena and a response lab, built on public FRED data."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Augur contributors" }]
+keywords = ["economics", "monetary", "FRED", "forecasting", "dashboard", "econometrics"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Intended Audience :: Science/Research",
+  "Topic :: Scientific/Engineering :: Information Analysis",
+]
+dependencies = [
+  "pandas>=2.2",
+  "numpy>=1.26",
+  "scipy>=1.11",
+  "statsmodels>=0.14",
+  "plotly>=5.20",
+  "dash>=2.17",
+  "requests>=2.31",
+  "pyarrow>=14",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6", "playwright>=1.45"]
+
+[project.scripts]
+augur = "augur.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"augur.app" = ["assets/*.css", "methodology.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
+# Dash 4 deprecates dash_table (migration to dash-ag-grid tracked in CHANGELOG "Known issues")
+filterwarnings = ["ignore:\\s*The dash_table.DataTable:DeprecationWarning"]
+markers = ["fails_on_v026: regression test that reproduces a round-5 finding on v0.2.6 (see tests/test_v027_regressions.py)", "v027_interface: exercises a helper added in v0.2.7 (cannot run on v0.2.6)", "fails_on_v027: regression test that reproduces a round-6 finding on v0.2.7 (see tests/test_v028_regressions.py)", "v028_interface: exercises a helper added in v0.2.8 (cannot run on v0.2.7)", "fails_on_v028: regression test that reproduces a round-7 finding on v0.2.8 (see tests/test_v029_regressions.py)", "v029_interface: exercises behaviour added in v0.2.9 (cannot run on v0.2.8)", "fails_on_v029: regression test that reproduces a round-8 finding on v0.2.9 (see tests/test_v0210_regressions.py)", "v0210_interface: exercises behaviour added in v0.2.10 (cannot run on v0.2.9)"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "NPY", "PD002"]
+ignore = ["E731", "B023", "E501"]  # long prose strings in UI copy; formatter owns line length
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["B018"]

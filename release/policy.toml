@@ -1,0 +1,65 @@
+# Release policy enforced by scripts/verify_dist.py on the *built archive* (not on the working tree).
+
+[paths]
+# Any archive member whose path matches one of these regular expressions fails the release.
+forbidden = [
+  '(^|/)council(/|$)',
+  '(^|/)private(/|$)',
+  '(^|/)\.env$',
+  '(^|/)\.env\.(?!example$)',
+  '\.parquet$',
+  '(^|/)data/cache/(?!\.gitkeep$)',
+  '(^|/)data/external/(?!README\.md$)',
+  '(^|/)__pycache__(/|$)',
+  '\.pyc$',
+  '(^|/)\.git(/|$)',
+  '(^|/)reports?/',
+  '\.(zip|tar|gz|whl)$',
+]
+# Every one of these must be present (relative to the archive's top-level folder).
+required = [
+  "README.md",
+  "LICENSE",
+  "LICENSING.md",
+  "SECURITY.md",
+  "CHANGELOG.md",
+  "pyproject.toml",
+  "src/augur/__init__.py",
+  "docs/validation/REMEDIATION-v0.2.1.md",
+  "docs/validation/REMEDIATION-v0.2.2.md",
+  "docs/validation/REMEDIATION-v0.2.3.md",
+  "docs/validation/REMEDIATION-v0.2.4.md",
+  "docs/validation/REMEDIATION-v0.2.5.md",
+  "docs/validation/REMEDIATION-v0.2.6.md",
+  "docs/validation/REMEDIATION-v0.2.7.md",
+  "docs/validation/REMEDIATION-v0.2.8.md",
+  "docs/validation/REMEDIATION-v0.2.9.md",
+  "docs/validation/REMEDIATION-v0.2.10.md",
+  "release/allowlist.txt",
+]
+
+[content]
+# Case-insensitive regular expressions that must not appear in any text member: local filesystem paths,
+# credentials, key-like literals and personal contact data.
+# Private identifiers (collaboration names, workspace hosts) are deliberately NOT listed here: a public policy
+# that names them publishes them. The maintainer keeps them in a terms file outside the distribution; see
+# scripts/verify_dist.py (AUGUR_PRIVATE_TERMS). Without that file the private-term check reports NOT RUN.
+forbidden = [
+  '(^|[^\w.])/(home|Users)/[^/\s]+/',
+  '[A-Za-z]:\\Users\\',
+  '/mnt/user[-]data',
+  'api_key=[A-Za-z0-9]{16,}',
+  'FRED_API_KEY\s*=\s*[A-Za-z0-9]{16,}',
+  '\b[a-f0-9]{32}\b',
+  '[A-Za-z0-9._%+-]+@(?!example\.(com|org|invalid))[A-Za-z0-9.-]+\.[a-z]{2,}',
+]
+# Binary member types allowed in a release. Every other member must be UTF-8 text; a member that is neither
+# fails verification as unreadable, so no file type or encoding is skipped by default (v0.2.9). Binary members
+# still receive the private-term check on their raw bytes.
+binary = [".png"]
+# Members exempt from the pattern scan above, because they contain the patterns themselves. Only the pattern
+# definitions are exempt: the verifier removes those literals and scans the rest of the member (v0.2.9). The private-term
+# check has no exemptions.
+exempt = [
+  "release/policy.toml",
+]

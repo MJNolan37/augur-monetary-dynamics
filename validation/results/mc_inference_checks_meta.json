@@ -1,0 +1,19 @@
+{
+  "study": "mc_inference_checks",
+  "source_sha256": {
+    "src/augur/align.py": "9411ec76a504ad9c1bcd29a24696d94dc28caf2295ebbd841d73b219e9403886",
+    "src/augur/analytics/nulls.py": "16183f90b33b13ef06199058ba36a2e1400dccfd97a0c7528a21e87ce28267b6",
+    "src/augur/analytics/leadlag.py": "607b5df5f43395eb32e2bcde5a13bd63ca029b64e3b95a7a5454e5428102b777",
+    "src/augur/arena/scoring.py": "4c157378c20889eea4834d5053f937ffeee13e9a52b1bdeb494a693a8fa8c155",
+    "src/augur/causal/localproj.py": "c11b3801f800b949759ca399d45a78c694b9255259415e99893323b3d9950dab"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "scipy": "1.18.1",
+    "statsmodels": "0.15.0"
+  },
+  "base_seed": 20261212,
+  "reps": 500
+}

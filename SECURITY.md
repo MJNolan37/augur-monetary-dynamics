@@ -2,13 +2,17 @@
 
 ## Reporting
 
-Do not post credentials, personal details, confidential datasets or vulnerability details in issues or pull requests. Use **Security → Report a vulnerability** if the repository offers it. Otherwise contact the maintainer through an existing private channel. A verified reporting route is required before public launch.
+Do not post credentials, personal details, confidential datasets or vulnerability details in issues or pull requests. Use [private vulnerability reporting](https://github.com/MJNolan37/augur-monetary-dynamics/security/advisories/new). If that option is unavailable, use an existing private channel with the maintainer.
 
 Describe the affected version, impact and minimal steps with synthetic data. Remove private paths, identifying comments, API parameters, screenshots of account pages and raw logs.
 
 ## Local use
 
 The application is a local research dashboard. Keep the development server on loopback. Treat external CSVs and cached files as trusted local inputs only. Use a private `.env` or process environment. Never paste a key into a command, workflow, notebook, test fixture or report. Keep authenticated verification outside hosted CI.
+
+## Release archives
+
+The release verifier checks the allowlist, checksums, duplicate entries and disallowed content. For a maintainer build, point AUGUR_PRIVATE_TERMS to a local exclusion list outside the repository. Without it the private-term scan reports NOT RUN. On Windows, ZIP name normalization can hide a backslash from the path check. See the [preview notes](docs/preview.md). Use a clean Git checkout for this preview.
 
 ## If something sensitive is committed
 

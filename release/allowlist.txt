@@ -1,0 +1,43 @@
+# Files that may enter a distributable archive. Glob patterns relative to the repository root.
+# Anything not matched is excluded. Adding a pattern is a release decision: review it.
+# See ADR 0011. Verified against the built archive by scripts/verify_dist.py.
+
+README.md
+CHANGELOG.md
+LICENSE
+LICENSING.md
+CONTRIBUTING.md
+SECURITY.md
+AGENTS.md
+CLAUDE.md
+pyproject.toml
+constraints.txt
+.env.example
+.gitignore
+.github/workflows/ci.yml
+
+src/augur/**/*.py
+src/augur/app/assets/*.css
+src/augur/app/methodology.md
+
+tests/*.py
+
+scripts/*.py
+
+validation/README.md
+validation/statistical/*.py
+validation/results/*.csv
+validation/results/*.json
+validation/results/*.md
+
+release/allowlist.txt
+release/policy.toml
+
+docs/*.md
+docs/adr/*.md
+docs/validation/*.md
+docs/img/*.png
+
+data/README.md
+data/external/README.md
+data/cache/.gitkeep

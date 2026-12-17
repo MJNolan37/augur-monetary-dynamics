@@ -1,0 +1,197 @@
+{
+  "started_utc": "2026-12-15T05:33:06+00:00",
+  "transport": "fredgraph-csv",
+  "python": "3.13.18",
+  "checks": [
+    {
+      "check": "fetch WALCL",
+      "status": "NOT RUN",
+      "detail": "network unavailable: FRED request failed: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Max retries exceeded with url: /graph/fredgraph.csv?id=WALCL&cosd=1947-01-01 (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule"
+    },
+    {
+      "check": "fetch WTREGEN",
+      "status": "NOT RUN",
+      "detail": "network unavailable"
+    },
+    {
+      "check": "fetch RRPONTSYD",
+      "status": "NOT RUN",
+      "detail": "network unavailable"
+    },
+    {
+      "check": "fetch WRESBAL",
+      "status": "NOT RUN",
+      "detail": "network unavailable"
+    },
+    {
+      "check": "fetch M2SL",
+      "status": "NOT RUN",
+      "detail": "network unavailable"
+    },
+    {
+      "check": "fetch M1SL",
+      "status": "NOT RUN",
+      "detail": "network unavailable"
+    },
+    {
+      "check": "fetch M2V",
+      "status": "NOT RUN",
+      "detail": "network unavailable"
+    },
+    {
+      "check": "fetch BOGMBASE",
+      "status": "NOT RUN",
+      "detail": "network unavailable"
+    },
+    {
+      "check": "fetch TOTLL",
+      "status": "NOT RUN",
+      "detail": "network unavailable"
+    },
+    {
+      "check": "fetch BUSLOANS",
+      "status": "NOT RUN",
+      "detail": "network unavailable"
+    },
+    {
+      "check": "fetch REALLN",
+      "status": "NOT RUN",
+      "detail": "network unavailable"
+    },
+    {
+      "check": "fetch CONSUMER",
+      "status": "NOT RUN",
+      "detail": "network unavailable"
+    },
+    {
+      "check": "fetch DRTSCILM",
+      "status": "NOT RUN",
+      "detail": "network unavailable"
+    },
+    {
+      "check": "fetch GDP",
+      "status": "NOT RUN",
+      "detail": "network unavailable"
+    },
+    {
+      "check": "fetch GDPC1",
+      "status": "NOT RUN",
+      "detail": "network unavailable"
+    },
+    {
+      "check": "fetch GDPDEF",
+      "status": "NOT RUN",
+      "detail": "network unavailable"
+    },
+    {
+      "check": "fetch PCEPI",
+      "status": "NOT RUN",
+      "detail": "network unavailable"
+    },
+    {
+      "check": "fetch CPIAUCSL",
+      "status": "NOT RUN",
+      "detail": "network unavailable"
+    },
+    {
+      "check": "fetch PCEPILFE",
+      "status": "NOT RUN",
+      "detail": "network unavailable"
+    },
+    {
+      "check": "fetch UNRATE",
+      "status": "NOT RUN",
+      "detail": "network unavailable"
+    },
+    {
+      "check": "fetch INDPRO",
+      "status": "NOT RUN",
+      "detail": "network unavailable"
+    },
+    {
+      "check": "fetch GFDEGDQ188S",
+      "status": "NOT RUN",
+      "detail": "network unavailable"
+    },
+    {
+      "check": "fetch FEDFUNDS",
+      "status": "NOT RUN",
+      "detail": "network unavailable"
+    },
+    {
+      "check": "fetch TB3MS",
+      "status": "NOT RUN",
+      "detail": "network unavailable"
+    },
+    {
+      "check": "fetch GS10",
+      "status": "NOT RUN",
+      "detail": "network unavailable"
+    },
+    {
+      "check": "fetch GS2",
+      "status": "NOT RUN",
+      "detail": "network unavailable"
+    },
+    {
+      "check": "fetch T10Y3M",
+      "status": "NOT RUN",
+      "detail": "network unavailable"
+    },
+    {
+      "check": "fetch BAA10Y",
+      "status": "NOT RUN",
+      "detail": "network unavailable"
+    },
+    {
+      "check": "fetch NFCI",
+      "status": "NOT RUN",
+      "detail": "network unavailable"
+    },
+    {
+      "check": "fetch USREC",
+      "status": "NOT RUN",
+      "detail": "network unavailable"
+    },
+    {
+      "check": "fetch SP500",
+      "status": "NOT RUN",
+      "detail": "network unavailable"
+    },
+    {
+      "check": "catalog units vs FRED metadata",
+      "status": "NOT RUN",
+      "detail": "needs FRED_API_KEY"
+    },
+    {
+      "check": "ALFRED first-release retrieval",
+      "status": "NOT RUN",
+      "detail": "needs FRED_API_KEY"
+    },
+    {
+      "check": "release-calendar cross-check vs ALFRED",
+      "status": "NOT RUN",
+      "detail": "needs FRED_API_KEY"
+    }
+  ],
+  "gate": "NOT RUN",
+  "release": {
+    "augur_version": "0.2.8",
+    "source_sha256": "dcdb5acecd10f428fb228fc00b5e1b71eb91aac5973dc311a7c3a5187bd4f4cf"
+  },
+  "http": {
+    "requests": 0,
+    "hosts": [],
+    "non_200": 0,
+    "first_server_date": null,
+    "last_server_date": null
+  },
+  "assessment": {
+    "gate4": "NOT RUN",
+    "reasons": [
+      "not authenticated: transport 'fredgraph-csv' cannot verify ALFRED or metadata",
+      "no HTTP evidence that the responses came from the FRED API during this run",
+      "68 required check(s) missing or not passed, e.g. fetch WALCL, fetch WTREGEN, fetch RRPONTSYD, fetch WRESBAL"
+    ]
+  }
+}

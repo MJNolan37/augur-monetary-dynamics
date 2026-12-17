@@ -1,65 +1,76 @@
 # Augur · Monetary Dynamics
 
-**How much does money growth tell us about future inflation once we account for what was known at the time?**
+**Does money growth help forecast inflation better than assuming inflation will persist?**
 
-Augur is an experimental Python dashboard for studying money, bank lending, prices and real output. Matthew Nolan directs the research and reviews the evidence. AI tools assist with implementation, documentation and independent testing.
+Augur is a local Python dashboard for studying money, bank credit, prices and real output. Compare competing forecasts on the same months, inspect what information was available at each forecast date, and see where an apparent relationship breaks down.
 
-> **Repository status · Preparation only**
+> **Experimental research preview · v0.2.10**
 >
-> This branch contains repository infrastructure. The application is pending integration and independent review. The commands below describe the application's existing interface and will become runnable here after integration. Augur is a research project. It provides no investment advice.
+> The demo runs offline with synthetic data. Authenticated FRED and ALFRED integration remains **unverified**. The sample rankings illustrate the method and do not establish economic forecasting performance. [Review the evidence and limitations](docs/preview.md).
 
-## Questions worth testing
+![Synthetic inflation comparison in Augur. Nine models share the same 394 forecast months.](docs/img/arena_demo.png)
 
-- When bank lending expands, does it matter whether credit goes to businesses, consumers or real estate?
-- Do money and credit measures improve on a simple forecast that inflation persists?
-- Does the answer change across economic regimes, publication delays or data revisions?
+## Run the demo
 
-## From data to evidence
-
-The Python package records units, frequency, publication assumptions and revision status in a series catalog. FRED observations and optional ALFRED vintages flow through a local cache and calendar-aware transformations. Dash and Plotly present four views of the resulting data.
-
-| Implemented in the reference application | What to look for |
-| --- | --- |
-| Observatory | Compare balance sheets, liquidity, bank credit, monetary aggregates and velocity. |
-| Exploration | Examine candidate leads, rolling correlations and event outcomes. Check the tested lag range before interpreting a peak. |
-| Arena | Compare 6-, 12- and 24-month inflation forecasts with persistence on common forecast dates. Inspect accuracy, interval coverage and model rankings. |
-| Response Lab | Explore local projections under stated shock and identification assumptions. |
-
-The [FRED catalog](https://fred.stlouisfed.org/) provides economic time series. [ALFRED](https://alfred.stlouisfed.org/) provides historical vintages where available. Optional Divisia and external shock inputs are supplied locally by the researcher. Respect provider terms and check redistribution rights before sharing charts or data.
-
-## First run after integration
-
-Use Python 3.11 or later. From the repository root, make an isolated environment and activate it with the command for your shell.
+Use Python 3.12 for the tested setup. Clone the repository and create a virtual environment.
 
 ```sh
+git clone https://github.com/MJNolan37/augur-monetary-dynamics.git
+cd augur-monetary-dynamics
 python -m venv .venv
-# macOS or Linux
-source .venv/bin/activate
-# Windows PowerShell
-# .\.venv\Scripts\Activate.ps1
+```
 
-python -m pip install -e ".[dev]"
+Activate it with `source .venv/bin/activate` on macOS or Linux, or `.\.venv\Scripts\Activate.ps1` in Windows PowerShell. Then run the following commands.
+
+```sh
+python -m pip install -e . -c constraints.txt
 augur app --demo
 ```
 
-Open [the local dashboard](http://127.0.0.1:8050). Demo observations are synthetic and deliberately include known relationships. In another activated terminal, run `augur arena --demo --h 12` for a terminal comparison or `python -m pytest` for the offline suite.
+Open [127.0.0.1:8050](http://127.0.0.1:8050) when the server is ready. The first launch computes the dashboard. The demo requires no account or API key. Press Ctrl+C to stop the server.
 
-For current data, run `augur refresh` and then `augur app`. Keep downloaded data local. An optional `FRED_API_KEY` enables authenticated requests. Use a local environment variable or a private copy of `.env.example`. Run `augur refresh --vintages` before `augur arena --vintage first`. Some inputs may still have estimated release dates or revised values. Review coverage for each input.
+## Try the first comparison
 
-## What has been checked
+Open **Arena → Inflation Arena**. Leave the target at CPI inflation, the horizon at 12 months and the start at automatic. Find **Simple-sum money (M2)** and **Naive (inflation persists)**.
 
-| Scope | Evidence and limits |
-| --- | --- |
-| Independently checked on v0.2.6 | All 220 shipped tests passed in an offline review. Checks also covered delayed GDP releases, missing CPI, false positives in the main lag search and identical scoring dates across 16 forecast scenarios. |
-| Open findings | A flat input can produce a misleading descriptive peak. Lack of overlap in the selected direction can be labeled as a constant series. Both require independent retesting. |
-| Statistical limitations | In one simulation, the adjusted Granger test flagged 85 of 500 unrelated pairs of overlapping annual changes at a nominal 5% threshold. Treat that table as descriptive. Forecast accuracy alone cannot establish causation. |
-| Unverified | Authenticated FRED and ALFRED integration, historical vintage coverage and empirical forecasting performance. Revised values can change retrospective results. |
-| Planned | Integrate the corrected candidate, rerun independent checks, record exact artifact hashes and review publication readiness. |
+1. Check the sample size. In the reference demo all nine models share 394 forecast origins.
+2. Read **RMSE vs naive**. A ratio below 1 means the model made smaller errors on that sample. The synthetic generator deliberately plants relationships.
+3. Change the horizon to 24 months. The shared sample changes to 370 observations, so compare rows within each table. Use the release coverage panel to inspect timing assumptions.
 
-**Pending verification** · Candidate version, reviewed commit, archive SHA-256, independent report and authenticated evidence will be recorded after review. No release is approved.
+For the same 12-month comparison in a terminal, or a standalone HTML report, run either command in the activated environment.
 
-## How decisions are made
+```sh
+augur arena --demo --target "CPI inflation" --h 12
+augur report --demo --inline-js --out demo.html
+```
 
-The researcher specifies questions and acceptance criteria. AI-assisted development proposes implementations. A separate review attempts to reproduce failures with controlled inputs, compares expected and observed results, and challenges the assumptions behind the tests. The researcher decides which conclusions and releases are supported.
+## Explore the dashboard
 
-See the [repository guide](docs/repository.md), [release checklist](docs/release-checklist.md), [contribution guide](CONTRIBUTING.md) and [security policy](SECURITY.md). A software license is pending the maintainer's decision.
+| View | Research question | What to inspect |
+| --- | --- | --- |
+| Observatory | How did liquidity, money and credit move? | Balance sheets, lending, velocity and accounting identities |
+| Exploration | Does one series tend to lead another? | Lag searches, rolling correlations and independent episodes |
+| Arena | Which forecasts improve on persistence? | Common dates, forecast errors, interval coverage and rankings |
+| Response Lab | What follows a shock under a stated assumption? | Local projections, sample support and identification |
+
+<details>
+<summary>See a synthetic state-dependent response</summary>
+
+![Response Lab using synthetic monthly inflation and money growth, split by yield curve inversion](docs/img/response_demo.png)
+
+Check the number of observations in each state. A response can disappear at longer horizons when too few complete observations remain. Interpreting a response as causal requires a credible identification assumption.
+</details>
+
+## Working with economic data
+
+`augur refresh` requests current observations from [FRED](https://fred.stlouisfed.org/). Run `augur app` to inspect the local data. The default backtest can include revised values and assumed release dates. For [ALFRED](https://alfred.stlouisfed.org/) vintages, configure `FRED_API_KEY` privately using [.env.example](.env.example), then run `augur refresh --vintages` and `augur arena --vintage first`. Verify the coverage table for each input before interpreting results.
+
+Keep fetched data, optional Divisia files, shock series and credentials local. See the [series catalog](docs/data-provenance.md), [data guide](data/README.md) and [attribution notes](LICENSING.md).
+
+## Research and development
+
+Matthew Nolan directs the research and reviews the evidence. AI tools assist with implementation, documentation and independent tests. The [preview review](docs/preview.md) records what was checked, including the outstanding Windows ZIP test. This project is for research and education.
+
+- [Methodology](docs/methodology.md) · [Architecture](docs/architecture.md) · [Design decisions](docs/adr/README.md)
+- [Validation process](docs/validation/README.md) · [Statistical checks](docs/validation/statistical-validity.md) · [Changelog](CHANGELOG.md)
+- [Contribute](CONTRIBUTING.md) · [Security](SECURITY.md) · [MIT License](LICENSE)

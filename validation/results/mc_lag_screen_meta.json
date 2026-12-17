@@ -1,0 +1,23 @@
+{
+  "study": "mc_lag_screen",
+  "source_sha256": {
+    "src/augur/analytics/nulls.py": "16183f90b33b13ef06199058ba36a2e1400dccfd97a0c7528a21e87ce28267b6",
+    "src/augur/align.py": "9411ec76a504ad9c1bcd29a24696d94dc28caf2295ebbd841d73b219e9403886"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "scipy": "1.18.1",
+    "statsmodels": "0.15.0"
+  },
+  "purpose": "method selection across null methods (fixed 199 draws for every method)",
+  "alpha": 0.05,
+  "max_lag": 30,
+  "true_lag": 12,
+  "null_draws": 199,
+  "base_seed": 20261211,
+  "elapsed_s": 5479.6,
+  "reps_size": 1000,
+  "reps_power": 300
+}

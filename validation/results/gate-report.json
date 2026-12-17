@@ -1,0 +1,115 @@
+{
+  "verdict": {
+    "remediation_release": "PASS",
+    "empirical_claims_and_public_launch": "BLOCKED",
+    "generated_utc": "2026-12-16T15:57:57+00:00"
+  },
+  "gates": [
+    {
+      "gate": "1",
+      "name": "Software correctness",
+      "status": "PASS",
+      "required_for_remediation_release": true,
+      "evidence": {
+        "full test suite (incl. entry-point tests)": "    res2djoint = OLS(dta[:, 0], dtajoint).fit() |  | -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+        "lint": "All checks passed!",
+        "format": "63 files already formatted"
+      }
+    },
+    {
+      "gate": "2",
+      "name": "Temporal integrity",
+      "status": "PASS",
+      "required_for_remediation_release": true,
+      "evidence": {
+        "temporal tests (external-fact pins, gap invariance, no-peek, ratchet) + v0.2.2\u2013v0.2.10 regressions": "    res2djoint = OLS(dta[:, 0], dtajoint).fit() |  | -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html"
+      }
+    },
+    {
+      "gate": "3",
+      "name": "Statistical validity",
+      "status": "PASS",
+      "required_for_remediation_release": true,
+      "evidence": {
+        "fast statistical tests": "................................                                         [100%]",
+        "mc_lag_screen provenance": "current source; same environment",
+        "mc_application_path provenance": "current source; same environment",
+        "mc_inference_checks provenance": "current source; same environment",
+        "runtime configuration": "app uses pw_iaaft with 499 draws (Link Screen); application-path study ran pw_iaaft with 499 draws; method-selection study uses 199 draws for every method by design",
+        "mc size (default method, stationary DGPs)": "max 0.062 at yoy n=120 (criterion \u2264 0.07); 18 cells",
+        "mc power (corr\u22480.4, n\u2265300)": "min 0.99 at ar0.97 n=300 (\u2265 0.9)",
+        "known limitation (level shifts, not gated)": "size 0.056\u20130.088",
+        "app path criteria": "size \u2264 0.07 in every complete/one-gap cell: met; power \u2265 0.85: met",
+        "app path \u00b7 iid \u00b7 complete \u00b7 size": "0.027 [0.014, 0.052], median n 300",
+        "app path \u00b7 iid \u00b7 complete \u00b7 power": "1.000 [0.975, 1.000], median n 300",
+        "app path \u00b7 iid \u00b7 one_gap \u00b7 size": "0.047 [0.028, 0.077], median n 200",
+        "app path \u00b7 iid \u00b7 one_gap \u00b7 power": "0.987 [0.953, 0.996], median n 198",
+        "app path \u00b7 ar0.9 \u00b7 complete \u00b7 size": "0.057 [0.036, 0.089], median n 300",
+        "app path \u00b7 ar0.9 \u00b7 complete \u00b7 power": "1.000 [0.975, 1.000], median n 300",
+        "app path \u00b7 ar0.9 \u00b7 one_gap \u00b7 size": "0.057 [0.036, 0.089], median n 197",
+        "app path \u00b7 ar0.9 \u00b7 one_gap \u00b7 power": "0.993 [0.963, 0.999], median n 192",
+        "app path \u00b7 yoy \u00b7 complete \u00b7 size": "0.070 [0.046, 0.105], median n 300",
+        "app path \u00b7 yoy \u00b7 complete \u00b7 power": "0.967 [0.924, 0.986], median n 300",
+        "app path \u00b7 yoy \u00b7 one_gap \u00b7 size": "0.027 [0.014, 0.052], median n 197",
+        "app path \u00b7 yoy \u00b7 one_gap \u00b7 power": "0.893 [0.834, 0.933], median n 194",
+        "app path \u00b7 alternate months (no consecutive months)": "unavailable in every replicate",
+        "granger \u00b7 iid \u00b7 n=400 \u00b7 lag-12 F test": "0.050 [0.034, 0.073] vs nominal 0.05",
+        "granger \u00b7 iid \u00b7 n=400 \u00b7 min p over displayed lags (raw)": "0.162 [0.132, 0.197] vs nominal 0.05",
+        "granger \u00b7 iid \u00b7 n=400 \u00b7 min p over displayed lags (Holm)": "0.036 [0.023, 0.056] vs nominal 0.05",
+        "granger \u00b7 ar0.5 \u00b7 n=400 \u00b7 lag-12 F test": "0.070 [0.051, 0.096] vs nominal 0.05",
+        "granger \u00b7 ar0.5 \u00b7 n=400 \u00b7 min p over displayed lags (raw)": "0.178 [0.147, 0.214] vs nominal 0.05",
+        "granger \u00b7 ar0.5 \u00b7 n=400 \u00b7 min p over displayed lags (Holm)": "0.044 [0.029, 0.066] vs nominal 0.05",
+        "granger \u00b7 yoy \u00b7 n=400 \u00b7 lag-12 F test": "0.170 [0.140, 0.205] vs nominal 0.05",
+        "granger \u00b7 yoy \u00b7 n=400 \u00b7 min p over displayed lags (raw)": "0.416 [0.374, 0.460] vs nominal 0.05",
+        "granger \u00b7 yoy \u00b7 n=400 \u00b7 min p over displayed lags (Holm)": "0.170 [0.140, 0.205] vs nominal 0.05",
+        "diebold-mariano \u00b7 h=12 \u00b7 n=120 \u00b7 two-sided p<0.05": "0.076 [0.061, 0.094] vs nominal 0.05",
+        "diebold-mariano \u00b7 h=12 \u00b7 n=240 \u00b7 two-sided p<0.05": "0.069 [0.055, 0.086] vs nominal 0.05",
+        "diebold-mariano \u00b7 h=12 \u00b7 n=400 \u00b7 two-sided p<0.05": "0.067 [0.053, 0.084] vs nominal 0.05",
+        "local-projection 90% band \u00b7 y AR(0.9), independent shock \u00b7 n=400 \u00b7 covers 0 at h=0": "0.110 [0.085, 0.140] vs nominal 0.1",
+        "local-projection 90% band \u00b7 y AR(0.9), independent shock \u00b7 n=400 \u00b7 covers 0 at h=6": "0.104 [0.080, 0.134] vs nominal 0.1",
+        "local-projection 90% band \u00b7 y AR(0.9), independent shock \u00b7 n=400 \u00b7 covers 0 at h=12": "0.116 [0.091, 0.147] vs nominal 0.1",
+        "local-projection 90% band \u00b7 y AR(0.9), independent shock \u00b7 n=400 \u00b7 covers 0 at h=24": "0.124 [0.098, 0.156] vs nominal 0.1"
+      }
+    },
+    {
+      "gate": "4",
+      "name": "Empirical integration",
+      "status": "NOT RUN",
+      "required_for_remediation_release": false,
+      "evidence": {
+        "assessment": "NOT RUN",
+        "reasons": "evidence is for a different release: 0.2.8 / dcdb5acecd10 vs 0.2.10 / e03f1d395a8d; not authenticated: transport 'fredgraph-csv' cannot verify ALFRED or metadata; no HTTP evidence that the responses came from the FRED API during this run; 68 required check(s) missing or not passed, e.g. fetch WALCL, fetch WTREGEN, fetch RRPONTSYD, fetch WRESBAL",
+        "checks": {
+          "NOT RUN": 34
+        },
+        "transport": "fredgraph-csv"
+      }
+    },
+    {
+      "gate": "5",
+      "name": "Security & privacy",
+      "status": "PASS",
+      "required_for_remediation_release": true,
+      "evidence": {
+        "key redaction test": ".                                                                        [100%]",
+        "suspicious key literals": "none",
+        "private records inside project tree": "none"
+      }
+    },
+    {
+      "gate": "6",
+      "name": "Repository & release integrity",
+      "status": "PASS",
+      "required_for_remediation_release": true,
+      "evidence": {
+        "release tests": ".........                                                                [100%]",
+        "verifier positive controls": {
+          "v0.2.9 controls": ".....................                                                    [100%]",
+          "v0.2.10 controls": "................                                                         [100%]"
+        },
+        "built-archive inspection": "clean",
+        "private-term scan of built archive": "ran (8 terms; matches reported by number only)"
+      }
+    }
+  ]
+}

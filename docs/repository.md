@@ -2,15 +2,15 @@
 
 Augur studies how monetary variables move together and how useful they are for prediction. Each research claim should be traceable to the data available on a given date, the transformation, the comparison and the evidence that could disprove it.
 
-## Structure after integration
+## Repository structure
 
-| Location | Role | Status in the preparation branch |
+| Location | Role | Source |
 | --- | --- | --- |
-| `README.md`, `CONTRIBUTING.md`, `SECURITY.md`, `CHANGELOG.md` | Project, review and reporting guidance | Drafted |
-| `.github/ISSUE_TEMPLATE/`, `.github/PULL_REQUEST_TEMPLATE.md` | Reproduction steps and review evidence | Prepared |
-| `.github/ci.yml.in` | Proposed replacement for the existing CI file, inactive until adopted | Prepared |
-| `tools/` | Offline repository guard and synthetic regression checks | Prepared |
-| `docs/` | Repository guidance plus application architecture, decisions and validation | Repository guides only |
+| `README.md`, `CONTRIBUTING.md`, `SECURITY.md`, `CHANGELOG.md` | Project, review and reporting guidance | Maintainer documentation |
+| `.github/ISSUE_TEMPLATE/`, `.github/PULL_REQUEST_TEMPLATE.md` | Reproduction steps and review evidence | Issue and pull request templates |
+| `.github/workflows/ci.yml` | Offline CI, opt-in | Repository checks and application tests |
+| `tools/` | Offline repository guard and synthetic regression checks | Repository tooling |
+| `docs/` | Repository guidance plus application architecture, decisions and validation | Application and repository guides |
 | `pyproject.toml`, `constraints.txt` | Setuptools project, CLI entry point, package dependencies and reference versions | From reviewed candidate |
 | `src/augur/` | Catalog, ingestion, release calendars, transformations and dashboard | From reviewed candidate |
 | `analytics/`, `arena/`, `causal/`, `app/` under `src/augur/` | Measurement, prediction, response estimates and interface | From reviewed candidate |
@@ -34,9 +34,9 @@ The guard inspects the index, committed file versions on local refs, commit meta
 
 Keep an approved, private UTF-8 exclusion list outside the checkout. Include employer and client names, internal aliases, project codenames, account identifiers and private domains as literal strings, one per line. Use the same list with `--terms` for Git and ZIP checks. The guard reports the problem category without printing the matched value. Generic CI has no copy of that list.
 
-## Proposed CI
+## Optional CI
 
-The template consolidates existing automation into one workflow. At integration, reconcile it with the candidate's `.github/workflows/ci.yml`. Keep exactly one active workflow. Remove the template from the integrated tree once adopted. Activation also requires a maintainer to set the repository variable `AUGUR_CI_ENABLED` to `true` after reviewing runner availability and billing.
+The workflow combines repository and application checks. To enable the jobs, the maintainer can set the repository variable `AUGUR_CI_ENABLED` to `true` after reviewing runner availability and billing.
 
 1. Check full fetched history and the index, run repository tests, then scan history and the workspace with a checksum-verified Gitleaks CLI.
 2. Use the existing Python 3.11, 3.12 and 3.13 matrix. The first two exercise declared dependency ranges with pytest. The reference 3.13 job uses the candidate's constraints. Review the pins for the actual release.

@@ -1,5 +1,7 @@
 # Public release checklist
 
+The [experimental source preview](preview.md) is available for inspection and local use. The checklist below applies to a formal release, including any claims based on live data. Preserve the distinction when describing the software.
+
 **Current disposition · Hold.** Application integration, independent review, live verification, licensing and publication approval remain open.
 
 ## Before any application commit
