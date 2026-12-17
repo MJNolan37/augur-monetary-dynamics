@@ -1,10 +1,12 @@
 # Public release checklist
 
-The [experimental source preview](preview.md) is available for inspection and local use. The checklist below applies to a formal release, including any claims based on live data. Preserve the distinction when describing the software.
+**December 17, 2026 · Source preview published.** Matthew Nolan approved publication of the integrated v0.2.10 source under the [MIT license](../LICENSE) for code review, replication and local exploration. The [preview notes](preview.md) record the scope of the review and the Windows ZIP test failure.
 
-**Current disposition · Hold.** Application integration, independent review, live verification, licensing and publication approval remain open.
+**Formal release and empirical claims remain on hold.** Gate 4 was not run with authenticated, build-matched evidence. The [original gate report](../validation/results/gate-report.md) retains the release criteria in [ADR 0012](adr/0012-validation-gates.md). The preview decision leaves those criteria unchanged.
 
-## Before any application commit
+Use this checklist for each new candidate. The boxes below are a template for recording that review.
+
+## Before integrating an application update
 
 - [ ] Verify the delivered ZIP's digest against a separately supplied SHA-256. Preserve the original outside Git. Keep handoffs, private deliberations, transcripts and evidence bundles outside all repository directories.
 - [ ] Inspect the unextracted archive with the trusted repository guard, using the private exclusion list. Review the entire file inventory including tests, release policies, generated reports and exemptions.

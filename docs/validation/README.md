@@ -1,6 +1,6 @@
 # Validation architecture
 
-> **Experimental source preview** · The repository is open for review and local experiments. Gate 4 remains unverified. The public launch criterion below applies to a validated release. See the [preview notes](../preview.md) for the Windows result and limits on interpretation.
+> **December 17, 2026 · Experimental source preview.** The maintainer approved public inspection and local experiments. The public launch criterion below applies to a formal release. Gate 4 remains **NOT RUN**. See the [preview notes](../preview.md) for the platform results and the [evidence guide](../../validation/README.md) for how to read the original report.
 
 A passing test suite says the code does what its tests check. It does not say the instrument is trustworthy.
 v0.2.0 proved the gap. It passed 42 tests, lint and a render check, and independent validation still found four release blockers. Each blocker sat in a category the suite didn't represent. Augur now validates in six gates, each with its own evidence and its own pass criteria ([ADR 0012](../adr/0012-validation-gates.md)).

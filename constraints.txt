@@ -1,4 +1,5 @@
-# Versions the v0.2.0 test suite was verified against (Python 3.13). Optional:
+# v0.2.10 preview installation tested on Python 3.12. See docs/preview.md.
+# The original v0.2.0 suite used Python 3.13. To install the pinned development environment, run
 #   pip install -e ".[dev]" -c constraints.txt
 pandas==3.0.5
 numpy==2.5.3

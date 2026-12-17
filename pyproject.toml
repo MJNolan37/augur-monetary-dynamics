@@ -5,12 +5,12 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "augur-monetary-dynamics"
 version = "0.2.10"
-description = "An instrument of inquiry for monetary and macroeconomic transmission: observatory, exploration labs, a forecasting arena and a response lab, built on public FRED data."
+description = "A local Python dashboard for comparing inflation forecasts and exploring money, credit and output with a synthetic demo and optional FRED data."
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
 license-files = ["LICENSE"]
-authors = [{ name = "Augur contributors" }]
+authors = [{ name = "Matthew Nolan" }]
 keywords = ["economics", "monetary", "FRED", "forecasting", "dashboard", "econometrics"]
 classifiers = [
   "Programming Language :: Python :: 3",
